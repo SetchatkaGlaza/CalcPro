@@ -1,0 +1,33 @@
+# Продакшен-вариант: CalcPro + PostgreSQL.
+#   cp .env.example .env    # PUBLIC_URL, пароль админки, при желании токен Telegram-бота
+#   docker compose up -d --build
+# Сайт и виджет: http://localhost:8030, админка: /admin. Снаружи ставьте nginx или Caddy с HTTPS.
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://calc:${POSTGRES_PASSWORD:-calc}@db:5432/calc
+      DATA_DIR: /data
+    ports: ["8030:8030"]
+    volumes: [quotes:/data]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: calc
+      POSTGRES_USER: calc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-calc}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U calc -d calc"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pg:
+  quotes:

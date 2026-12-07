@@ -1,0 +1,47 @@
+{
+  "slug": "vat",
+  "title": "Калькулятор НДС 2026",
+  "subtitle": "Выделить или начислить НДС по ставкам 22, 10, 7 и 5% с суммой прописью",
+  "kind": "simple",
+  "currency": "₽",
+  "theme": {"accent": "#6366f1", "schema": "none"},
+  "params": [],
+  "steps": [
+    {
+      "id": "main",
+      "title": "Сумма и ставка",
+      "fields": [
+        {"id": "amount", "type": "number", "label": "Сумма", "unit": "₽", "min": 0, "max": 999999999999, "step": 0.01, "default": 125000},
+        {
+          "id": "mode", "type": "cards", "label": "Действие", "default": "extract",
+          "options": [
+            {"value": "extract", "label": "Выделить НДС", "hint": "Сумма уже включает налог"},
+            {"value": "add", "label": "Начислить НДС", "hint": "Налог добавляется сверху"}
+          ]
+        },
+        {
+          "id": "rate", "type": "cards", "label": "Ставка", "default": "22",
+          "options": [
+            {"value": "22", "label": "22%", "hint": "Основная с 01.01.2026", "data": {"r": 22}},
+            {"value": "10", "label": "10%", "hint": "Льготная: продукты, детские товары, лекарства", "data": {"r": 10}},
+            {"value": "7", "label": "7%", "hint": "УСН, доход 272,5-490,5 млн ₽", "data": {"r": 7}},
+            {"value": "5", "label": "5%", "hint": "УСН, доход 20-272,5 млн ₽", "data": {"r": 5}},
+            {"value": "20", "label": "20%", "hint": "Отгрузки до 01.01.2026", "data": {"r": 20}}
+          ]
+        }
+      ]
+    }
+  ],
+  "calc": [
+    {"key": "vat_sum", "label": "НДС", "formula": "mode == 'add' ? round(amount * rate_r / 100, 2) : round(amount * rate_r / (100 + rate_r), 2)"},
+    {"key": "net", "label": "Без НДС", "formula": "mode == 'add' ? amount : amount - vat_sum"},
+    {"key": "gross", "label": "С НДС", "formula": "mode == 'add' ? amount + vat_sum : amount"}
+  ],
+  "lines": [],
+  "summary": [
+    {"key": "net", "label": "Сумма без НДС", "formula": "net", "unit": "₽", "digits": 2, "fixed": true, "words": true},
+    {"key": "vat", "label": "НДС {rate}%", "formula": "vat_sum", "unit": "₽", "digits": 2, "fixed": true, "words": true, "primary": true},
+    {"key": "gross", "label": "Сумма с НДС", "formula": "gross", "unit": "₽", "digits": 2, "fixed": true, "words": true}
+  ],
+  "quote": {"enabled": false}
+}

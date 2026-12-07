@@ -1,0 +1,462 @@
+{
+  "slug": "repair",
+  "title": "Калькулятор ремонта квартиры",
+  "subtitle": "Стоимость работ и черновых материалов по площади, классу ремонта и составу работ",
+  "kind": "wizard",
+  "currency": "₽",
+  "theme": {
+    "accent": "#0d9488",
+    "schema": "rooms"
+  },
+  "params": [
+    {
+      "key": "work_cosmetic",
+      "label": "Работы: косметический, за м²",
+      "unit": "₽/м²",
+      "value": 4900,
+      "group": "Работа"
+    },
+    {
+      "key": "work_capital",
+      "label": "Работы: капитальный, за м²",
+      "unit": "₽/м²",
+      "value": 9800,
+      "group": "Работа"
+    },
+    {
+      "key": "work_design",
+      "label": "Работы: дизайнерский, за м²",
+      "unit": "₽/м²",
+      "value": 15500,
+      "group": "Работа"
+    },
+    {
+      "key": "bath_work",
+      "label": "Санузел под ключ (работы)",
+      "unit": "₽",
+      "value": 145000,
+      "group": "Работа"
+    },
+    {
+      "key": "demolition_m2",
+      "label": "Демонтаж, за м²",
+      "unit": "₽/м²",
+      "value": 750,
+      "group": "Работа"
+    },
+    {
+      "key": "electric_point",
+      "label": "Электрика, за точку",
+      "unit": "₽",
+      "value": 1300,
+      "group": "Работа"
+    },
+    {
+      "key": "warm_floor_m2",
+      "label": "Тёплый пол, за м²",
+      "unit": "₽/м²",
+      "value": 2400,
+      "group": "Работа"
+    },
+    {
+      "key": "ceiling_m2",
+      "label": "Натяжные потолки, за м²",
+      "unit": "₽/м²",
+      "value": 950,
+      "group": "Работа"
+    },
+    {
+      "key": "rough_m2",
+      "label": "Черновые материалы, за м²",
+      "unit": "₽/м²",
+      "value": 2300,
+      "group": "Материалы"
+    },
+    {
+      "key": "bath_materials",
+      "label": "Материалы санузла (черновые)",
+      "unit": "₽",
+      "value": 52000,
+      "group": "Материалы"
+    },
+    {
+      "key": "trash_trip",
+      "label": "Вывоз мусора, за машину",
+      "unit": "₽",
+      "value": 9500,
+      "group": "Доставка"
+    },
+    {
+      "key": "materials_delivery",
+      "label": "Доставка и подъём материалов",
+      "unit": "₽",
+      "value": 12000,
+      "group": "Доставка"
+    },
+    {
+      "key": "min_order",
+      "label": "Минимальный заказ",
+      "unit": "₽",
+      "value": 120000,
+      "group": "Прочее"
+    }
+  ],
+  "steps": [
+    {
+      "id": "object",
+      "title": "Объект",
+      "hint": "Во вторичке добавляется демонтаж старой отделки",
+      "fields": [
+        {
+          "id": "object",
+          "type": "cards",
+          "label": "Тип помещения",
+          "default": "new",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новостройка",
+              "icon": "building-2",
+              "hint": "Бетон, без отделки",
+              "data": {
+                "k": 1,
+                "demo": 0
+              }
+            },
+            {
+              "value": "old",
+              "label": "Вторичка",
+              "icon": "home",
+              "hint": "Нужен демонтаж",
+              "data": {
+                "k": 1.08,
+                "demo": 1
+              }
+            },
+            {
+              "value": "house",
+              "label": "Частный дом",
+              "icon": "trees",
+              "hint": "Дерево или газобетон",
+              "data": {
+                "k": 1.12,
+                "demo": 0
+              }
+            },
+            {
+              "value": "office",
+              "label": "Офис",
+              "icon": "briefcase",
+              "hint": "Open space, кабинеты",
+              "data": {
+                "k": 0.92,
+                "demo": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "Площадь",
+      "hint": "Площадь по полу из выписки или плана БТИ",
+      "fields": [
+        {
+          "id": "area",
+          "type": "slider",
+          "label": "Площадь",
+          "unit": "м²",
+          "min": 15,
+          "max": 250,
+          "step": 1,
+          "default": 62
+        },
+        {
+          "id": "rooms",
+          "type": "slider",
+          "label": "Жилых комнат",
+          "unit": "шт",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "id": "baths",
+          "type": "slider",
+          "label": "Санузлов",
+          "unit": "шт",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "id": "ceiling",
+          "type": "slider",
+          "label": "Высота потолков",
+          "unit": "м",
+          "min": 2.5,
+          "max": 3.6,
+          "step": 0.05,
+          "default": 2.7
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "title": "Класс ремонта",
+      "hint": "Цена работ за м² площади пола",
+      "fields": [
+        {
+          "id": "level",
+          "type": "cards",
+          "label": "Класс ремонта",
+          "default": "capital",
+          "options": [
+            {
+              "value": "cosmetic",
+              "label": "Косметический",
+              "hint": "Обои, ламинат, покраска",
+              "badge": "work_cosmetic * object_k",
+              "badge_unit": "₽/м²",
+              "data": {
+                "rough": 0.55
+              }
+            },
+            {
+              "value": "capital",
+              "label": "Капитальный",
+              "hint": "Стяжка, штукатурка, разводка",
+              "badge": "work_capital * object_k",
+              "badge_unit": "₽/м²",
+              "data": {
+                "rough": 1
+              }
+            },
+            {
+              "value": "design",
+              "label": "Дизайнерский",
+              "hint": "По проекту, сложные узлы",
+              "badge": "work_design * object_k",
+              "badge_unit": "₽/м²",
+              "data": {
+                "rough": 1.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "Состав работ",
+      "hint": "Включите то, что нужно сделать",
+      "fields": [
+        {
+          "id": "electric",
+          "type": "checkbox",
+          "label": "Новая электрика",
+          "hint": "Щит, кабель, розетки и выключатели",
+          "default": true,
+          "badge": "points * electric_point"
+        },
+        {
+          "id": "warm_floor",
+          "type": "checkbox",
+          "label": "Тёплый пол в санузлах и кухне",
+          "hint": "Электрический, с терморегулятором",
+          "default": false,
+          "badge": "warm_area * warm_floor_m2"
+        },
+        {
+          "id": "ceilings",
+          "type": "checkbox",
+          "label": "Натяжные потолки",
+          "hint": "Матовые, с закладными под свет",
+          "default": true,
+          "badge": "area * ceiling_m2"
+        },
+        {
+          "id": "rough",
+          "type": "checkbox",
+          "label": "Закупка черновых материалов",
+          "hint": "Смеси, грунт, профиль, кабель",
+          "default": true,
+          "badge": "rough_sum"
+        },
+        {
+          "id": "trash",
+          "type": "checkbox",
+          "label": "Вывоз мусора",
+          "hint": "Контейнер или газель с грузчиками",
+          "default": true,
+          "badge": "trash_trips * trash_trip"
+        }
+      ]
+    }
+  ],
+  "calc": [
+    {
+      "key": "level_price",
+      "label": "Работы за м²",
+      "formula": "level == 'cosmetic' ? work_cosmetic : (level == 'capital' ? work_capital : work_design)"
+    },
+    {
+      "key": "ceiling_k",
+      "label": "Поправка на высоту",
+      "formula": "1 + max(0, ceiling - 2.7) * 0.25"
+    },
+    {
+      "key": "points",
+      "label": "Электроточек",
+      "formula": "round(area * 0.9 + rooms * 4)"
+    },
+    {
+      "key": "warm_area",
+      "label": "Тёплый пол, м²",
+      "formula": "round(baths * 3.5 + clamp(area * 0.12, 6, 18))"
+    },
+    {
+      "key": "rough_sum",
+      "label": "Черновые материалы",
+      "formula": "area * rough_m2 * level_rough * ceiling_k + baths * bath_materials"
+    },
+    {
+      "key": "trash_trips",
+      "label": "Машин мусора",
+      "formula": "max(1, ceil(area / (object_demo ? 25 : 60)))"
+    },
+    {
+      "key": "weeks",
+      "label": "Срок, недель",
+      "formula": "ceil(area / (level == 'cosmetic' ? 18 : (level == 'capital' ? 9 : 6))) + baths"
+    }
+  ],
+  "lines": [
+    {
+      "key": "demolition",
+      "group": "work",
+      "title": "Демонтаж старой отделки",
+      "qty": "area",
+      "unit": "м²",
+      "price": "demolition_m2",
+      "when": "object_demo"
+    },
+    {
+      "key": "main",
+      "group": "work",
+      "title": "Отделочные работы: {level_label}",
+      "qty": "area",
+      "unit": "м²",
+      "price": "level_price * object_k * ceiling_k"
+    },
+    {
+      "key": "baths",
+      "group": "work",
+      "title": "Санузел под ключ",
+      "qty": "baths",
+      "unit": "шт",
+      "price": "bath_work * (level == 'design' ? 1.3 : 1)",
+      "when": "level != 'cosmetic'"
+    },
+    {
+      "key": "electric",
+      "group": "work",
+      "title": "Электромонтаж",
+      "qty": "points",
+      "unit": "точек",
+      "price": "electric_point",
+      "when": "electric"
+    },
+    {
+      "key": "warm",
+      "group": "work",
+      "title": "Тёплый пол",
+      "qty": "warm_area",
+      "unit": "м²",
+      "price": "warm_floor_m2",
+      "when": "warm_floor"
+    },
+    {
+      "key": "ceilings",
+      "group": "work",
+      "title": "Натяжные потолки",
+      "qty": "area",
+      "unit": "м²",
+      "price": "ceiling_m2",
+      "when": "ceilings"
+    },
+    {
+      "key": "rough",
+      "group": "materials",
+      "title": "Черновые материалы",
+      "qty": 1,
+      "unit": "компл.",
+      "price": "rough_sum",
+      "when": "rough"
+    },
+    {
+      "key": "mdelivery",
+      "group": "delivery",
+      "title": "Доставка и подъём материалов",
+      "qty": 1,
+      "unit": "усл.",
+      "price": "materials_delivery",
+      "when": "rough"
+    },
+    {
+      "key": "trash",
+      "group": "delivery",
+      "title": "Вывоз строительного мусора",
+      "qty": "trash_trips",
+      "unit": "машин",
+      "price": "trash_trip",
+      "when": "trash"
+    }
+  ],
+  "groups": {
+    "work": "Работа",
+    "materials": "Материалы",
+    "delivery": "Доставка и вывоз"
+  },
+  "summary": [
+    {
+      "key": "per_m2",
+      "label": "Цена за м²",
+      "formula": "total / area",
+      "unit": "₽/м²"
+    },
+    {
+      "key": "weeks",
+      "label": "Срок работ",
+      "formula": "weeks",
+      "unit": "нед."
+    }
+  ],
+  "total": {
+    "round": 500,
+    "min": "min_order"
+  },
+  "quote": {
+    "enabled": true,
+    "title": "Смета на ремонт",
+    "valid_days": 10,
+    "intro": "Предварительная смета по вашим параметрам. Точную стоимость фиксируем после бесплатного замера:",
+    "notes": [
+      "Чистовые материалы (плитка, ламинат, сантехника) в смету не входят.",
+      "Оплата поэтапно, по актам выполненных работ.",
+      "Гарантия на работы 2 года."
+    ],
+    "company": {
+      "name": "РемонтПро",
+      "legal": "Ремонтная бригада «РемонтПро» (демо-компания)",
+      "phone": "+7 (800) 000-00-01",
+      "email": "smeta@remontpro.example",
+      "site": "remontpro.example",
+      "manager": "Ольга Кузнецова",
+      "manager_title": "Сметчик"
+    }
+  }
+}

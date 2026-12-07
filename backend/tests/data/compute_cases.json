@@ -1,0 +1,710 @@
+[
+ {
+  "slug": "metal",
+  "inputs": {},
+  "total": 8274300.0,
+  "amounts": [
+   2250850.0,
+   3537750.0,
+   186000.0,
+   238984.0,
+   805000.0,
+   1069200.0,
+   136080.0,
+   50400.0
+  ],
+  "summary": [
+   648.0,
+   17.5,
+   12768.981481481482
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "frame": "zinc",
+   "foundation": true
+  },
+  "total": 9167200.0,
+  "amounts": [
+   2725800.0,
+   3537750.0,
+   186000.0,
+   257982.0,
+   805000.0,
+   1069200.0,
+   399000.0,
+   136080.0,
+   50400.0
+  ],
+  "summary": [
+   648.0,
+   17.5,
+   14146.913580246914
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "arch",
+   "cover": "tent",
+   "width": 24
+  },
+  "total": 6071800.0,
+  "amounts": [
+   2502945.0,
+   900480.0,
+   186000.0,
+   143577.0,
+   895160.0,
+   1211760.0,
+   181440.0,
+   50400.0
+  ],
+  "summary": [
+   864.0,
+   19.46,
+   7027.5462962962965
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "canopy",
+   "width": 6,
+   "length": 6,
+   "height": 3,
+   "mount": false,
+   "project": false,
+   "delivery": false
+  },
+  "total": 350000.0,
+  "amounts": [
+   72027.0,
+   98050.0,
+   6803.0,
+   25760.0
+  ],
+  "summary": [
+   36.0,
+   0.56,
+   9722.222222222223
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "workshop",
+   "width": 36,
+   "length": 120,
+   "height": 12,
+   "snow": "8",
+   "distance": 1500
+  },
+  "total": 101413800.0,
+  "amounts": [
+   47144375.0,
+   22055950.0,
+   186000.0,
+   2775453.0,
+   16860840.0,
+   8910000.0,
+   907200.0,
+   5710500.0
+  ],
+  "summary": [
+   4320.0,
+   366.54,
+   23475.416666666668
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "width": 30,
+   "length": 60,
+   "gates": 3,
+   "cover": "sandwich150"
+  },
+  "total": 23418500.0,
+  "amounts": [
+   7151272.0,
+   9681120.0,
+   558000.0,
+   695616.0,
+   2557600.0,
+   2970000.0,
+   378000.0,
+   151200.0
+  ],
+  "summary": [
+   1800.0,
+   55.6,
+   13010.277777777777
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "canopy",
+   "width": 34.44,
+   "length": 51.01,
+   "height": 3.43,
+   "snow": "2",
+   "frame": "paint",
+   "cover": "profile",
+   "mount": false,
+   "foundation": true,
+   "project": true,
+   "gates": 4.18,
+   "delivery": true,
+   "distance": 828.82
+  },
+  "total": 8240500.0,
+  "amounts": [
+   3763421.0,
+   1589540.0,
+   214118.0,
+   1345960.0,
+   855000.0,
+   364140.0,
+   363150.0
+  ],
+  "summary": [
+   1734.0,
+   29.26,
+   4752.306805074971
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "warehouse",
+   "width": 30.81,
+   "length": 20.11,
+   "height": 5.01,
+   "snow": "1",
+   "frame": "zinc",
+   "cover": "tent",
+   "mount": true,
+   "foundation": true,
+   "project": false,
+   "gates": 1.33,
+   "delivery": true,
+   "distance": 813.33
+  },
+  "total": 6017800.0,
+  "amounts": [
+   2515524.0,
+   746880.0,
+   186000.0,
+   137936.0,
+   742900.0,
+   1023000.0,
+   427500.0,
+   238050.0
+  ],
+  "summary": [
+   620.0,
+   16.15,
+   9706.129032258064
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "canopy",
+   "width": 22.81,
+   "length": 83.75,
+   "height": 3.93,
+   "snow": "4",
+   "frame": "paint",
+   "cover": "profile",
+   "mount": false,
+   "foundation": true,
+   "project": true,
+   "gates": 2.06,
+   "delivery": false,
+   "distance": 644.25
+  },
+  "total": 8716800.0,
+  "amounts": [
+   4209733.0,
+   1771100.0,
+   239233.0,
+   1505580.0,
+   855000.0,
+   405720.0
+  ],
+  "summary": [
+   1932.0,
+   32.73,
+   4511.801242236025
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "canopy",
+   "width": 19.97,
+   "length": 111.27,
+   "height": 6.25,
+   "snow": "4",
+   "frame": "primer",
+   "cover": "sandwich100",
+   "mount": true,
+   "foundation": true,
+   "project": true,
+   "gates": 3.43,
+   "delivery": true,
+   "distance": 915.39
+  },
+  "total": 17141100.0,
+  "amounts": [
+   4663360.0,
+   6060550.0,
+   428956.0,
+   1817920.0,
+   2564100.0,
+   1140000.0,
+   466200.0,
+   530100.0
+  ],
+  "summary": [
+   2220.0,
+   39.52,
+   7721.216216216216
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "warehouse",
+   "width": 9.54,
+   "length": 53.67,
+   "height": 9.81,
+   "snow": "3",
+   "frame": "paint",
+   "cover": "tent",
+   "mount": true,
+   "foundation": false,
+   "project": false,
+   "gates": 5.73,
+   "delivery": false,
+   "distance": 474.05
+  },
+  "total": 6223500.0,
+  "amounts": [
+   2102937.0,
+   1185280.0,
+   1116000.0,
+   176169.0,
+   752100.0,
+   891000.0
+  ],
+  "summary": [
+   540.0,
+   16.35,
+   11525.0
+  ]
+ },
+ {
+  "slug": "metal",
+  "inputs": {
+   "ctype": "canopy",
+   "width": 23.83,
+   "length": 72.11,
+   "height": 7.11,
+   "snow": "2",
+   "frame": "paint",
+   "cover": "tent",
+   "mount": false,
+   "foundation": true,
+   "project": false,
+   "gates": 3.1,
+   "delivery": false,
+   "distance": 1023.45
+  },
+  "total": 7032900.0,
+  "amounts": [
+   3809724.0,
+   1139200.0,
+   197957.0,
+   1362520.0,
+   741000.0
+  ],
+  "summary": [
+   1728.0,
+   29.62,
+   4069.965277777778
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {},
+  "total": 1120500.0,
+  "amounts": [
+   607600.0,
+   145000.0,
+   83200.0,
+   58900.0,
+   194600.0,
+   12000.0,
+   19000.0
+  ],
+  "summary": [
+   18072.58064516129,
+   8.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "old",
+   "level": "design",
+   "baths": 2,
+   "warm_floor": true
+  },
+  "total": 1974000.0,
+  "amounts": [
+   46500.0,
+   1037880.0,
+   377000.0,
+   83200.0,
+   33600.0,
+   58900.0,
+   296510.0,
+   12000.0,
+   28500.0
+  ],
+  "summary": [
+   31838.709677419356,
+   13.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "level": "cosmetic",
+   "area": 15,
+   "rough": false
+  },
+  "total": 126000.0,
+  "amounts": [
+   73500.0,
+   28600.0,
+   14250.0,
+   9500.0
+  ],
+  "summary": [
+   8400.0,
+   2.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "office",
+   "area": 250
+  },
+  "total": 3626000.0,
+  "amounts": [
+   2254000.0,
+   145000.0,
+   302900.0,
+   237500.0,
+   627000.0,
+   12000.0,
+   47500.0
+  ],
+  "summary": [
+   14504.0,
+   29.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "office",
+   "area": 81.88,
+   "rooms": 2.93,
+   "baths": 2.34,
+   "ceiling": 2.52,
+   "level": "capital",
+   "electric": true,
+   "warm_floor": false,
+   "ceilings": true,
+   "rough": true,
+   "trash": true
+  },
+  "total": 1542500.0,
+  "amounts": [
+   739312.0,
+   290000.0,
+   111800.0,
+   77900.0,
+   292600.0,
+   12000.0,
+   19000.0
+  ],
+  "summary": [
+   18810.975609756097,
+   12.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "old",
+   "area": 108.51,
+   "rooms": 5.58,
+   "baths": 1.99,
+   "ceiling": 2.68,
+   "level": "capital",
+   "electric": false,
+   "warm_floor": false,
+   "ceilings": false,
+   "rough": false,
+   "trash": true
+  },
+  "total": 1573000.0,
+  "amounts": [
+   81750.0,
+   1153656.0,
+   290000.0,
+   47500.0
+  ],
+  "summary": [
+   14431.19266055046,
+   15.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "office",
+   "area": 246.82,
+   "rooms": 4.41,
+   "baths": 1.76,
+   "ceiling": 2.75,
+   "level": "cosmetic",
+   "electric": true,
+   "warm_floor": true,
+   "ceilings": true,
+   "rough": true,
+   "trash": false
+  },
+  "total": 2164000.0,
+  "amounts": [
+   1127394.0,
+   309400.0,
+   60000.0,
+   234650.0,
+   420361.0,
+   12000.0
+  ],
+  "summary": [
+   8761.133603238866,
+   16.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "house",
+   "area": 81.25,
+   "rooms": 1.73,
+   "baths": 2.07,
+   "ceiling": 3.17,
+   "level": "capital",
+   "electric": false,
+   "warm_floor": false,
+   "ceilings": false,
+   "rough": false,
+   "trash": false
+  },
+  "total": 1279000.0,
+  "amounts": [
+   989075.0,
+   290000.0
+  ],
+  "summary": [
+   15790.123456790123,
+   11.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "new",
+   "area": 122.31,
+   "rooms": 5.35,
+   "baths": 2.9,
+   "ceiling": 3.25,
+   "level": "design",
+   "electric": true,
+   "warm_floor": true,
+   "ceilings": true,
+   "rough": false,
+   "trash": true
+  },
+  "total": 3090000.0,
+  "amounts": [
+   2151013.0,
+   565500.0,
+   169000.0,
+   60000.0,
+   115900.0,
+   28500.0
+  ],
+  "summary": [
+   25327.868852459018,
+   24.0
+  ]
+ },
+ {
+  "slug": "repair",
+  "inputs": {
+   "object": "new",
+   "area": 246.4,
+   "rooms": 3.2,
+   "baths": 1.22,
+   "ceiling": 3.16,
+   "level": "cosmetic",
+   "electric": true,
+   "warm_floor": true,
+   "ceilings": true,
+   "rough": true,
+   "trash": true
+  },
+  "total": 2388000.0,
+  "amounts": [
+   1341008.0,
+   302900.0,
+   52800.0,
+   233700.0,
+   398199.0,
+   12000.0,
+   47500.0
+  ],
+  "summary": [
+   9707.317073170732,
+   15.0
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {},
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   102459.02,
+   22540.98,
+   125000.0
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 999.99,
+   "mode": "extract",
+   "rate": "22"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   819.66,
+   180.33,
+   999.99
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 1000,
+   "mode": "add",
+   "rate": "7"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   1000.0,
+   70.0,
+   1070.0
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 0.01,
+   "rate": "5"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   0.01,
+   0.0,
+   0.01
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 874332377372.95,
+   "mode": "add",
+   "rate": "10"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   874332377372.9501,
+   87433237737.3,
+   961765615110.2501
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 634409578533.27,
+   "mode": "add",
+   "rate": "20"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   634409578533.27,
+   126881915706.65,
+   761291494239.92
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 364163439527.92,
+   "mode": "extract",
+   "rate": "22"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   298494622563.87,
+   65668816964.05,
+   364163439527.92
+  ]
+ },
+ {
+  "slug": "vat",
+  "inputs": {
+   "amount": 848936926483.77,
+   "mode": "add",
+   "rate": "5"
+  },
+  "total": 0.0,
+  "amounts": [],
+  "summary": [
+   848936926483.77,
+   42446846324.19,
+   891383772807.96
+  ]
+ }
+]

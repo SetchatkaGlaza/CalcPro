@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Пример: калькулятор CalcPro на стороннем сайте</title>
+  <style>
+    body{margin:0;font-family:Georgia,"Times New Roman",serif;background:#fbfaf7;color:#1f2933}
+    header{background:#1f2933;color:#fff;padding:18px 24px;font:700 20px/1.2 Georgia,serif}
+    header small{display:block;font:400 13px system-ui;color:#9aa5b1;margin-top:4px}
+    main{max-width:1200px;margin:0 auto;padding:32px 16px}
+    h1{font-size:34px;margin:0 0 8px} p.lead{font:400 17px/1.6 system-ui;color:#52606d;max-width:720px}
+    .note{font:600 13px system-ui;background:#fff4e5;border:1px solid #ffd8a8;border-radius:12px;padding:12px 16px;margin:20px 0;color:#8a4b08}
+    code{background:#f0f0f0;padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <header>Сайт на любой CMS<small>Обычная HTML-страница: калькулятор подключён одной строкой</small></header>
+  <main>
+    <h1>Рассчитайте стоимость ангара</h1>
+    <p class="lead">Ниже работает калькулятор CalcPro во фрейме. Высота подстраивается автоматически, заявки уходят в админку, UTM-метки этой страницы сохраняются в заявке.</p>
+    <div class="note">Код вставки: <code>&lt;div data-calcpro="metal" data-header="0"&gt;&lt;/div&gt; &lt;script src="/widget.js" async&gt;&lt;/script&gt;</code></div>
+    <div data-calcpro="metal" data-header="0"></div>
+  </main>
+  <script src="/widget.js" data-calc="repair" data-mode="button" data-label="Смета на ремонт" data-color="#0d9488" async></script>
+  <script src="/widget.js" async></script>
+</body>
+</html>

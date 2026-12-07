@@ -1,0 +1,143 @@
+{
+  "slug": "metal",
+  "title": "Расчёт стоимости металлоконструкции",
+  "subtitle": "Ангар, склад, навес или цех: смета за 1 минуту и коммерческое предложение в PDF",
+  "kind": "wizard",
+  "currency": "₽",
+  "theme": {"accent": "#f97316", "schema": "building"},
+  "params": [
+    {"key": "steel_price", "label": "Металлопрокат (чёрный), за кг", "unit": "₽/кг", "value": 118, "group": "Материалы"},
+    {"key": "hardware_pct", "label": "Метизы и комплектующие, % от материалов", "unit": "%", "value": 4, "group": "Материалы"},
+    {"key": "gate_price", "label": "Ворота секционные 4x4 м, шт", "unit": "₽", "value": 186000, "group": "Материалы"},
+    {"key": "fab_price", "label": "Изготовление каркаса, за кг", "unit": "₽/кг", "value": 46, "group": "Работа"},
+    {"key": "mount_price", "label": "Монтаж каркаса и ограждения, за м² пятна", "unit": "₽/м²", "value": 1650, "group": "Работа"},
+    {"key": "foundation_price", "label": "Фундамент столбчатый, за опору", "unit": "₽", "value": 28500, "group": "Работа"},
+    {"key": "project_m2", "label": "Проект КМ/КМД, за м²", "unit": "₽/м²", "value": 210, "group": "Работа"},
+    {"key": "project_min", "label": "Проект КМ/КМД, минимум", "unit": "₽", "value": 65000, "group": "Работа"},
+    {"key": "truck_t", "label": "Грузоподъёмность рейса", "unit": "т", "value": 18, "group": "Доставка"},
+    {"key": "delivery_base", "label": "Подача машины", "unit": "₽", "value": 9000, "group": "Доставка"},
+    {"key": "km_price", "label": "Доставка, за км (в обе стороны)", "unit": "₽/км", "value": 135, "group": "Доставка"},
+    {"key": "discount_area", "label": "Скидка от площади, м²", "unit": "м²", "value": 1000, "group": "Скидки"},
+    {"key": "discount_value", "label": "Размер скидки", "unit": "%", "value": 3, "group": "Скидки"},
+    {"key": "min_order", "label": "Минимальная сумма заказа", "unit": "₽", "value": 350000, "group": "Скидки"}
+  ],
+  "steps": [
+    {
+      "id": "type",
+      "title": "Тип конструкции",
+      "hint": "От типа зависят расход металла, форма кровли и наличие стен",
+      "fields": [
+        {
+          "id": "ctype", "type": "cards", "label": "Что строим?", "quote_label": "Тип конструкции", "default": "warehouse",
+          "options": [
+            {"value": "warehouse", "label": "Склад", "icon": "warehouse", "hint": "Двускатная кровля, стены", "data": {"kg_m2": 27, "roof_k": 1.06, "walls": 1, "work_k": 1}},
+            {"value": "arch", "label": "Арочный ангар", "icon": "tent", "hint": "Быстрый монтаж, без стен", "data": {"kg_m2": 21, "roof_k": 1.42, "walls": 0.25, "work_k": 0.85}},
+            {"value": "canopy", "label": "Навес", "icon": "umbrella", "hint": "Односкатный, без стен", "data": {"kg_m2": 17, "roof_k": 1.03, "walls": 0, "work_k": 0.7}},
+            {"value": "workshop", "label": "Цех с кран-балкой", "icon": "factory", "hint": "Усиленные колонны 5 т", "data": {"kg_m2": 41, "roof_k": 1.06, "walls": 1, "work_k": 1.25}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "Размеры",
+      "hint": "Шаг колонн 6 м, высота до низа фермы",
+      "fields": [
+        {"id": "width", "type": "slider", "label": "Ширина (пролёт)", "unit": "м", "min": 6, "max": 36, "step": 1, "default": 18},
+        {"id": "length", "type": "slider", "label": "Длина", "unit": "м", "min": 6, "max": 120, "step": 1, "default": 36},
+        {"id": "height", "type": "slider", "label": "Высота", "unit": "м", "min": 3, "max": 12, "step": 0.5, "default": 6},
+        {
+          "id": "snow", "type": "select", "label": "Снеговой район (СП 20.13330)", "quote_label": "Снеговой район", "default": "4",
+          "options": [
+            {"value": "1", "label": "I район", "data": {"k": 0.86}},
+            {"value": "2", "label": "II район", "data": {"k": 0.9}},
+            {"value": "3", "label": "III район", "data": {"k": 0.95}},
+            {"value": "4", "label": "IV район", "data": {"k": 1}},
+            {"value": "5", "label": "V район", "data": {"k": 1.08}},
+            {"value": "6", "label": "VI район", "data": {"k": 1.16}},
+            {"value": "7", "label": "VII район", "data": {"k": 1.25}},
+            {"value": "8", "label": "VIII район", "data": {"k": 1.34}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "title": "Материалы",
+      "hint": "Цены за единицу, итог справа пересчитывается сразу",
+      "fields": [
+        {
+          "id": "frame", "type": "cards", "label": "Защита каркаса", "default": "paint",
+          "options": [
+            {"value": "primer", "label": "Грунт ГФ-021", "hint": "Для сухих помещений", "badge": "steel_price * opt_k", "badge_unit": "₽/кг", "data": {"k": 1}},
+            {"value": "paint", "label": "Грунт-эмаль 2 слоя", "hint": "Самый популярный", "badge": "steel_price * opt_k", "badge_unit": "₽/кг", "data": {"k": 1.09}},
+            {"value": "zinc", "label": "Горячее цинкование", "hint": "Срок службы 40+ лет", "badge": "steel_price * opt_k", "badge_unit": "₽/кг", "data": {"k": 1.32}}
+          ]
+        },
+        {
+          "id": "cover", "type": "cards", "label": "Кровля и стены", "default": "sandwich100",
+          "options": [
+            {"value": "profile", "label": "Профлист С21 0,5 мм", "hint": "Холодный склад", "badge": "opt_price", "badge_unit": "₽/м²", "data": {"price": 890, "warm": 0}},
+            {"value": "sandwich100", "label": "Сэндвич 100 мм", "hint": "Тёплый склад", "badge": "opt_price", "badge_unit": "₽/м²", "data": {"price": 2650, "warm": 1}},
+            {"value": "sandwich150", "label": "Сэндвич 150 мм", "hint": "Отапливаемый цех", "badge": "opt_price", "badge_unit": "₽/м²", "data": {"price": 3240, "warm": 1}},
+            {"value": "tent", "label": "Тент ПВХ 900 г/м²", "hint": "Временное укрытие", "badge": "opt_price", "badge_unit": "₽/м²", "data": {"price": 640, "warm": 0}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "Дополнительно",
+      "hint": "Отметьте, что нужно включить в предложение",
+      "fields": [
+        {"id": "mount", "type": "checkbox", "label": "Монтаж под ключ", "hint": "Бригада, техника, исполнительная документация", "default": true, "badge": "area*mount_price*ctype_work_k"},
+        {"id": "foundation", "type": "checkbox", "label": "Фундамент под колонны", "hint": "Столбчатый, с закладными", "default": false, "badge": "columns*foundation_price"},
+        {"id": "project", "type": "checkbox", "label": "Проект КМ/КМД", "hint": "С расчётом на снеговую нагрузку", "default": true, "badge": "max(project_min, area*project_m2)"},
+        {"id": "gates", "type": "number", "label": "Ворота секционные 4x4 м", "unit": "шт", "min": 0, "max": 10, "step": 1, "default": 1, "show_if": "walls_area > 0"},
+        {"id": "delivery", "type": "checkbox", "label": "Доставка на объект", "hint": "Длинномеры до 13,6 м", "default": true},
+        {"id": "distance", "type": "slider", "label": "Расстояние от завода", "unit": "км", "min": 5, "max": 1500, "step": 5, "default": 120, "show_if": "delivery"}
+      ]
+    }
+  ],
+  "calc": [
+    {"key": "area", "label": "Площадь пятна, м²", "formula": "width * length"},
+    {"key": "roof_area", "label": "Площадь кровли, м²", "formula": "round(area * ctype_roof_k)"},
+    {"key": "walls_area", "label": "Площадь стен, м²", "formula": "round(2 * (width + length) * height * ctype_walls)"},
+    {"key": "cover_area", "label": "Ограждение всего, м²", "formula": "roof_area + walls_area"},
+    {"key": "height_k", "label": "Поправка на высоту", "formula": "1 + max(0, height - 6) * 0.045 - max(0, 6 - height) * 0.03"},
+    {"key": "span_k", "label": "Поправка на пролёт", "formula": "1 + max(0, width - 18) * 0.012"},
+    {"key": "mass", "label": "Масса каркаса, кг", "formula": "roundup(area * ctype_kg_m2 * snow_k * height_k * span_k, 10)"},
+    {"key": "columns", "label": "Колонн, шт", "formula": "(ceil(length / 6) + 1) * (width > 24 ? 3 : 2)"},
+    {"key": "materials_sum", "label": "Материалы без метизов", "formula": "mass * steel_price * frame_k + cover_area * cover_price + gates * gate_price * (walls_area > 0)"},
+    {"key": "trips", "label": "Рейсов", "formula": "max(1, ceil((mass / 1000 + cover_area * (cover_warm ? 0.013 : 0.005)) / truck_t))"}
+  ],
+  "lines": [
+    {"key": "frame", "group": "materials", "title": "Металлокаркас, {frame_label}", "qty": "mass", "unit": "кг", "price": "steel_price * frame_k"},
+    {"key": "cover", "group": "materials", "title": "Ограждение: {cover_label}", "qty": "cover_area", "unit": "м²", "price": "cover_price"},
+    {"key": "gates", "group": "materials", "title": "Ворота секционные 4x4 м", "qty": "gates", "unit": "шт", "price": "gate_price", "when": "walls_area > 0"},
+    {"key": "hardware", "group": "materials", "title": "Метизы, водостоки, нащельники", "qty": 1, "unit": "компл.", "price": "materials_sum * hardware_pct / 100"},
+    {"key": "fab", "group": "work", "title": "Изготовление каркаса на заводе", "qty": "mass", "unit": "кг", "price": "fab_price"},
+    {"key": "mount", "group": "work", "title": "Монтаж каркаса и ограждения", "qty": "area", "unit": "м²", "price": "mount_price * ctype_work_k", "when": "mount"},
+    {"key": "foundation", "group": "work", "title": "Фундамент столбчатый с закладными", "qty": "columns", "unit": "опор", "price": "foundation_price", "when": "foundation"},
+    {"key": "project", "group": "work", "title": "Проект КМ/КМД", "qty": 1, "unit": "компл.", "price": "max(project_min, area * project_m2)", "when": "project"},
+    {"key": "delivery", "group": "delivery", "title": "Доставка {distance} км", "qty": "trips", "unit": "рейс", "price": "delivery_base + distance * km_price", "when": "delivery"}
+  ],
+  "summary": [
+    {"key": "area", "label": "Площадь", "formula": "area", "unit": "м²"},
+    {"key": "mass", "label": "Масса каркаса", "formula": "mass / 1000", "unit": "т", "digits": 1},
+    {"key": "per_m2", "label": "Цена за м²", "formula": "total / area", "unit": "₽/м²"}
+  ],
+  "total": {"round": 100, "discount": "area >= discount_area ? discount_value : 0", "discount_title": "Скидка за объём {discount_pct}%", "min": "min_order"},
+  "vat": {"rate": 22, "included": true},
+  "quote": {
+    "enabled": true,
+    "title": "Коммерческое предложение на металлоконструкцию",
+    "valid_days": 14,
+    "intro": "Благодарим за интерес к нашему производству. Предварительный расчёт по вашим параметрам:",
+    "notes": [
+      "Расчёт предварительный, точная цена фиксируется после проекта КМ/КМД.",
+      "Срок изготовления каркаса: от 20 рабочих дней после аванса.",
+      "Гарантия на металлоконструкции 5 лет."
+    ]
+  }
+}
